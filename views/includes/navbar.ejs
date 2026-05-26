@@ -1,0 +1,108 @@
+<nav
+  class="navbar navbar-expand-lg navbar-dark bg-body-tertiary sticky-top p-0"
+>
+  <div
+    class="container-fluid p-2"
+    style="background-color: black; color: white"
+  >
+    <a class="navbar-brand" href="/product"
+      ><img src="/assets/logo.jpeg" alt="logo" style="height: 70px"
+    /></a>
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="offcanvas"
+      data-bs-target="#mobileMenu"
+      aria-controls="mobileMenu"
+      aria-label="Toggle navigation"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div
+      class="collapse navbar-collapse justify-content-between"
+      id="navbarNavAltMarkup"
+    >
+      <div></div>
+      <div class="navbar-nav d-flex align-items-center">
+        <a class="nav-link text-white" href="/product">Home</a>
+        <a
+          class="nav-link text-white"
+          href="/product/new"
+          title="Add a new Product to your inventory"
+          >Add Product</a
+        >
+        <div class="search-icon-mainDiv">
+          <div>
+            <i
+              class="fa-solid fa-magnifying-glass text-secondary"
+              style="font-size: 14px !important"
+            ></i>
+          </div>
+          <form role="search" method="post" action="/product/search">
+            <input
+              class="form-control me-2 search-input"
+              type="search"
+              placeholder="Search"
+              aria-label="Search"
+              name="search"
+              required
+            />
+          </form>
+        </div>
+        <a class="nav-link text-white" href="/order"
+          >Orders <% if (pendingOrdersCount > 0) { %>
+          <span
+            class="badge rounded-pill bg-danger ms-1"
+            style="font-size: 12px; position: relative; top: -10px; left: -8px"
+            ><%= pendingOrdersCount %></span
+          >
+          <% } %>
+        </a>
+        <!-- cart link with badge -->
+        <a class="nav-link text-white" href="/cart">
+          Cart
+          <span
+            id="cart-count"
+            class="badge rounded-pill bg-secondary ms-1 cart-count-badge"
+            style="font-size: 12px; position: relative; top: -12px; left: -8px"
+            >0</span
+          >
+        </a>
+        <!-- profile -->
+        <div>
+          <% if(currentUser) { %>
+          <a
+            class="nav-link text-white"
+            href="/user/<%= currentUser._id %>/profile"
+            >Profile</a
+          >
+          <% } else { %>
+          <a
+            class="nav-link text-white"
+            href="#"
+            onclick="
+              alert('Please log in to continue.');
+              return false;
+            "
+            style="cursor: pointer"
+            >Profile</a
+          >
+          <% } %>
+        </div>
+      </div>
+
+      <!-- signup, login, logout links  -->
+      <div class="navbar-nav">
+        <% if(currentUser){%>
+        <a class="nav-link text-danger" href="/logout">Logout</a>
+        <%}%>
+        <% if(!currentUser){%>
+        <a class="nav-link text-white" href="/signup">Signup</a>
+        <a class="nav-link text-white" href="/login">Login</a>
+        <%}%>
+      </div>
+    </div>
+  </div>
+</nav>
+<!-- Offcanvas mobile menu (slides in from right, 75% width on small screens) -->
+<%- include("../includes/offcanvas") %>

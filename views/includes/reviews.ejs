@@ -1,0 +1,124 @@
+<hr class="mt-5" />
+<div class="d-flex flex-wrap gap-5">
+  <!-- creating Reviews -->
+  <div>
+    <h4>Rate this Product</h4>
+    <form
+      method="post"
+      action="/product/<%= product._id %>/review"
+      class="needs-validation"
+      novalidate
+    >
+      <div id="sliderDiv">
+        <fieldset class="starability-slot">
+          <input
+            type="radio"
+            id="no-rate"
+            class="input-no-rate"
+            name="reviewRating"
+            value="0"
+            aria-label="No rating."
+          />
+          <input
+            type="radio"
+            id="first-rate1"
+            name="reviewRating"
+            value="1"
+            checked
+          />
+          <label for="first-rate1" title="Terrible">1 star</label>
+          <input type="radio" id="first-rate2" name="reviewRating" value="2" />
+          <label for="first-rate2" title="Not good">2 stars</label>
+          <input type="radio" id="first-rate3" name="reviewRating" value="3" />
+          <label for="first-rate3" title="Average">3 stars</label>
+          <input type="radio" id="first-rate4" name="reviewRating" value="4" />
+          <label for="first-rate4" title="Very good">4 stars</label>
+          <input type="radio" id="first-rate5" name="reviewRating" value="5" />
+          <label for="first-rate5" title="Amazing">5 stars</label>
+        </fieldset>
+      </div>
+      <textarea
+        class="form-control"
+        placeholder="Rate the product..."
+        name="comment"
+        minlength="2"
+        maxlength="100"
+        required
+        style="height: 50px"
+      ></textarea>
+      <button class="btn btn-outline-primary fw-bold w-100">Post</button>
+    </form>
+  </div>
+  <!-- showing Reviews -->
+  <div>
+    <h4>Rating and Reviews</h4>
+    <% if(product.reviews.length){ %>
+    <% for(review of product.reviews){ %>
+    <div class="border border-secondary rounded-2 p-2 mb-2" style="width: 320px;">
+      <div class="">
+        <div class="d-flex justify-content-between gap-2 align-items-center">
+          <!-- image -->
+          <a href="/user/<%= review.author._id %>/profile" class="text-decoration-none text-dark">
+          <img
+            src="<%= (review.author.profilePic && review.author.profilePic.url) ? review.author.profilePic.url : '/assets/userProfilePicture.jpg' %>"
+            alt="user_profile_img"
+            style="height: 50px; width: 50px; object-fit: cover;border-radius: 50%;"
+          />
+          </a>
+          <div class="w-100">
+            <!-- name and date -->
+            <div class="d-flex justify-content-between gap-5">
+              <a href="/user/<%= review.author._id %>/profile" class="text-decoration-none text-dark link-primary">
+              <h4 class="m-0"><%= capitalize(review.author.username) %></h4>
+              </a>
+              <p class="m-0" style="font-size: 12px">
+                <%= review.createdAt.toLocaleDateString() %>
+              </p>
+            </div>
+            <!-- stars -->
+            <span class="card-subtitle mb-2 text-body-secondary">
+              <% for (let i = 0; i < (review.reviewRating || 0); i++) { %>
+              <i
+                class="fa-solid fa-star"
+                style="
+                  color: gold;
+                  font-size: 14px !important;
+                "
+              ></i>
+              <% } %>
+            </span>
+          </div>
+        </div>
+        <!-- comment -->
+        <p class="m-0 mt-1"><%= capitalize(review.comment) %></p>
+      </div>
+      <% if(currentUser && currentUser._id.equals(review.author._id)){ %>
+      <div class="d-flex justify-content-end gap-2 mt-2"">
+        <form
+          method="get"
+          action="/product/<%= product._id %>/review/<%= review._id %>/edit"
+        >
+          <button class="btn btn-secondary py-1">Edit</button>
+        </form>
+        <form
+          method="post"
+          action="/product/<%= product._id %>/review/<%= review._id %>/delete?__method=DELETE"
+        >
+          <button class="btn btn-danger py-1">Delete</button>
+        </form>
+      </div>
+      <% } %>
+    </div>
+   
+    <% } %>
+    <% } else{ %>
+    <div>
+      <p
+        class="text-center text-secondary mt-4 border border-secondary rounded-1 py-1"
+      >
+        No reviews yet!
+      </p>
+    </div>
+    <% } %>
+  </div>
+</div>

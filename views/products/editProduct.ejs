@@ -1,0 +1,81 @@
+<%- layout("/layout/boilerplate") %>
+<body>
+  <div class="d-flex justify-content-center">
+    <div>
+      <h3 class="text-center my-3">Edit product details</h3>
+      <form
+        method="post"
+        action="/product/<%= data._id %>/edit?__method=PATCH"
+        class="needs-validation"
+        novalidate
+      >
+        <input
+          type="text"
+          class="form-control w-100"
+          placeholder="Product name"
+          name="name"
+          minlength="2"
+          value="<%= data.name %>"
+          maxlength="80"
+          required
+        />
+        <!-- price and discount price -->
+        <div class="d-flex flex-wrap gap-1">
+          <input
+            type="number"
+            class="form-control"
+            placeholder="Enter Price"
+            name="price"
+            min="0"
+            value="<%= data.price %>"
+            required
+          />
+          <input
+            type="number"
+            class="form-control"
+            placeholder="Discount price (optional)"
+            name="discountPrice"
+            min="0"
+            value="<%= data.discount %>"
+          />
+        </div>
+        <!-- stock and category -->
+        <div class="d-flex flex-wrap gap-1">
+          <input
+            type="number"
+            class="form-control"
+            placeholder="Stock quantity"
+            name="stock"
+            min="0"
+            value="<%= data.stock %>"
+            required
+          />
+         <select
+            name="category"
+            class="form-select"
+            required
+            style="width: 300px; height: 38px"
+          >
+            <option value="">Select a category</option>
+            <option value="men" <%= data.category === "men" ? "selected" : "" %>>Men</option>
+            <option value="women" <%= data.category === "women" ? "selected" : "" %>>Women</option>
+            <option value="kids" <%= data.category === "kids" ? "selected" : "" %>>Kids</option>
+          </select>
+        </div>
+        <textarea
+          class="form-control w-100 mt-2"
+          placeholder="Product description"
+          name="description"
+          minlength="2"
+          maxlength="200"
+          required
+          style="height: 70px"
+        >
+<%= data.description %></textarea
+        >
+        <br />
+        <button class="btn btn-primary w-100">Save</button>
+      </form>
+    </div>
+  </div>
+</body>

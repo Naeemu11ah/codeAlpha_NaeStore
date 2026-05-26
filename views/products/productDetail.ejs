@@ -1,0 +1,132 @@
+<%- layout("/layout/boilerplate") %>
+<div class="d-flex flex-column align-items-center">
+  <div class="d-flex justify-content-center gap-5 flex-wrap mt-4">
+    <!-- product image -->
+    <div>
+      <img
+        src="<%= product.image.url %>"
+        class="rounded-2"
+        style="height: 400px; width: 320px; object-fit: cover"
+        alt="product_image"
+      />
+    </div>
+    <div class="" style="width: 320px">
+      <!-- owner name -->
+      <p class="fw-semibold">
+        <a
+          href="/user/<%= product.owner._id %>/profile"
+          class="text-decoration-none"
+          ><%= capitalize(product.owner.name) %></a
+        >'s Collection
+      </p>
+      <!-- name category,price and rating -->
+      <div class="d-flex align-items-center justify-content-between">
+        <div>
+          <p class="m-0"><%=capitalize(product.category) %></p>
+          <h4><%= capitalize(product.name) %></h4>
+        </div>
+        <div class="text-end">
+          <!-- ratings -->
+          <div class="m-0 d-flex align-items-center justify-content-end">
+            <% for (let i = 0; i < (averageRating || 0); i++) { %>
+            <i
+              class="fa-solid fa-star"
+              style="color: rgba(255, 217, 4, 0.907); font-size: 12px"
+            ></i>
+            <% } %>
+            <span
+              class="fw-semibold"
+              title="<%= averageRating ? averageRating.toFixed(1) : 'No ratings yet' %>"
+            >
+              &nbsp;(<%= product.reviews.length %>)
+            </span>
+          </div>
+          <!-- discount and prices -->
+          <div>
+            <% if (!product.discount || product.discount === 0) { %>
+            <p class="m-0 fw-bold">
+              Rs.<%=product.price.toLocaleString("en-IN") %>
+            </p>
+            <%}else{ %>
+            <p class="m-0">
+              <span class="text-decoration-line-through text-secondary"
+                >Rs.<%=product.price.toLocaleString("en-IN") %></span
+              >
+              <span class="fw-bold ms-1">
+                Rs.<%= (product.price -
+                product.discount).toLocaleString("en-IN") %></span
+              >
+            </p>
+            <% } %>
+          </div>
+        </div>
+      </div>
+      <!-- description and stock -->
+      <div class="card-body">
+        <p class="mt-4"><%=capitalize(product.description )%></p>
+        <p>
+          <span class="fw-semibold">Remaining stock:</span>
+          <%=product.stock %>
+        </p>
+      </div>
+      <!-- add to cart and buy now buttons  -->
+      <div class="d-flex justify-content-end gap-2">
+        <% if(product.stock === 0) { %>
+        <button class="btn btn-danger fw-semibold" disabled>
+          OUT OF STOCK
+        </button>
+        <% } else { %>
+        <script id="product-data" type="application/json">
+          <%- JSON.stringify({
+                    id: product._id.toString(),
+                    name: product.name,
+                    category: product.category,
+                    imageUrl: product.image && product.image.url ? product.image.url : '',
+                    price: product.discount && product.discount !== 0 ? product.price - product.discount : product.price,
+                    stock: product.stock
+                  }) %>
+        </script>
+        <button
+          id="add-to-cart-btn"
+          class="btn btn-outline-secondary fw-semibold"
+        >
+          ADD TO CART
+        </button>
+        <form action="/order/buy-now" method="post" class="d-inline">
+          <input type="hidden" name="productId" value="<%= product._id %>" />
+          <input type="hidden" name="quantity" value="1" />
+          <button class="btn btn-outline-secondary fw-semibold">BUY NOW</button>
+        </form>
+        <% } %>
+      </div>
+      <!-- edit and delete buttons -->
+      <% if (currentUser && currentUser._id.equals(product.owner._id)){ %>
+      <hr />
+      <!-- edit and delete buttons -->
+      <div class="d-flex justify-content-start gap-2 mt-3">
+        <form
+          method="get"
+          action="/product/<%= product._id %>/edit"
+          style="width: 50%"
+        >
+          <button class="btn btn-secondary w-100">Edit</button>
+        </form>
+        <form
+          method="post"
+          action="/product/<%= product._id %>/delete?__method=DELETE"
+          style="width: 50%"
+          onsubmit="
+            return confirm('Are you sure you want to delete this product?');
+          "
+        >
+          <button class="btn btn-danger w-100">Delete</button>
+        </form>
+      </div>
+      <% } %>
+    </div>
+  </div>
+  <div>
+    <!-- review section -->
+    <%- include("../includes/reviews") %>
+  </div>
+</div>

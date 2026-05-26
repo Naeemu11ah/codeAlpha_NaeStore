@@ -1,0 +1,124 @@
+<%- layout('/layout/boilerplate') %>
+<body>
+  <div class="container my-4 p-0">
+    <!-- profile section -->
+    <div
+      class="d-flex flex-wrap align-items-center justify-content-center gap-3 mb-3"
+    >
+      <!-- image -->
+      <div class="d-flex">
+        <img
+          src="<%= profilePicSrc %>"
+          alt="profile picture"
+          class="rounded-circle border"
+          style="width: 150px; height: 150px; object-fit: cover"
+        />
+        <% if (isOwnProfile) { %>
+        <a href="/user/<%= user._id %>/profile/editProfilePic" class="">
+          <i
+            class="fa-solid fa-pencil fs-5"
+            style="position: relative; color: red; right: 20px; top: 35px"
+          ></i>
+        </a>
+        <% } %>
+      </div>
+      <div class="d-flex flex-column">
+        <!-- name and username -->
+        <div class="">
+          <h3 class="m-0"><%= user.name%></h3>
+          <p class="m-0 text-secondary">@<%=user.username %></p>
+        </div>
+        <!-- bio -->
+        <div>
+          <p class="mb-3 fw-semibold"><%= capitalize(user.bio) %></p>
+        </div>
+        <!-- contact info -->
+        <div>
+          <p class="mb-0">
+            <i class="fa-solid fa-envelope"></i>
+            <%= user.email %>
+          </p>
+          <!-- <p class="mb-0">
+            <i class="fa-solid fa-phone"></i>
+            <%# user.phoneNumber %>
+          </p> -->
+          <p class="mb-0">
+            <i class="fa-solid fa-location-dot"></i>
+            <%# capitalize(user.city) %>
+            <%= capitalize(user.country) %>
+          </p>
+        </div>
+        <!-- edit and delete profile -->
+        <div>
+          <% if (isOwnProfile) { %>
+          <div class="d-flex gap-2 mt-2">
+            <a
+              href="/user/<%= user._id %>/profile/edit"
+              class="btn btn-secondary"
+            >
+              Edit Profile
+            </a>
+            <form
+              action="/user/<%= user._id %>/profile/delete?__method=DELETE"
+              method="POST"
+              onsubmit="
+                return confirm('Are you sure you want to delete your account?');
+              "
+            >
+              <button type="submit" class="btn btn-danger">
+                Delete Account
+              </button>
+            </form>
+          </div>
+          <% } %>
+        </div>
+      </div>
+    </div>
+
+    <!-- product section -->
+    <div class="mt-4">
+      <h4>Products</h4>
+      <hr class="mt-0" />
+      <div>
+        <!-- no products available -->
+        <% if (!products || products.length === 0) { %>
+        <div class="d-flex alaign-items-center justify-content-center">
+          <p
+            class="text-secondary p-2 border border-secondary rounded-3 text-center"
+            style="max-width: 500px"
+          >
+            <%= user.name%>
+            has not added any product.
+          </p>
+        </div>
+        <% } else { %>
+        <!-- if products exist -->
+        <div class="d-flex gap-3 mt-3 flex-wrap justify-content-start">
+          <% products.forEach((product) => { %>
+          <a
+            href="/product/<%= product._id %>?list=products&listOwner=<%= user._id %>"
+            class="text-decoration-none text-black border-secondary border rounded-3"
+          >
+            <div class="text-center user-product-thumb" style="width: 147px">
+              <% let mediaUrl = null; if (product.image && product.image.url) {
+              mediaUrl = product.image.url; } else if (product.media &&
+              product.media.length) { const mediaObj = product.media.find(m =>
+              m.mediaType && m.mediaType.toLowerCase() === 'image') || null;
+              mediaUrl = mediaObj ? mediaObj.url : null; } const mediaSrc =
+              mediaUrl ? (mediaUrl.indexOf('http') === 0 ? mediaUrl : '/' +
+              mediaUrl) : '/assets/userProfilePicture.jpg'; %>
+              <img
+                src="<%= mediaSrc %>"
+                class="rounded-2"
+                style="width: 100%; height: 215px; object-fit: cover"
+                alt="uploaded_product"
+              />
+            </div>
+          </a>
+          <% })%>
+        </div>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</body>

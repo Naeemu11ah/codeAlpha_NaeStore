@@ -1,0 +1,22 @@
+<% layout("/layout/boilerplate") %>
+
+<div class="container my-2">
+  <h1>CART</h1>
+  <hr />
+  <% if (!currentUser) { %>
+  <div class="alert alert-warning">
+    Please login to proceed to place your order.
+    <a href="/login" class="text-decoration-none btn-sm ms-2 py-1"
+      >Login</a
+    >
+  </div>
+  <% } %>
+  <div id="cart-root">
+    <p id="cart-empty" class="text-muted fw-semibold">
+      Your cart is currently empty!
+    </p>
+    <!-- Cart Items (will be populated by JavaScript /public/js/script.js) -->
+    <div id="cart-items"></div>
+    <div id="cart-summary" class="mt-4"></div>
+  </div>
+</div>

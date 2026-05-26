@@ -1,0 +1,119 @@
+<% layout("/layout/boilerplate") %>
+<div class="py-4 px-1">
+  <!--  tab buttons -->
+  <div class="d-flex justify-content-start align-content-end gap-2 mt-2">
+    <button
+      class="tab-button btn btn-outline-secondary"
+      data-tab="products"
+      onclick="showTab('products', this)"
+    >
+      <span class="fw-semibold" style="font-size: 18px">Products</span>
+    </button>
+    <button
+      class="tab-button btn btn-outline-secondary"
+      data-tab="liked"
+      onclick="showTab('liked', this)"
+    >
+      <span class="fw-semibold" style="font-size: 18px">Users</span>
+    </button>
+  </div>
+
+  <!-- results for products -->
+  <div id="products" class="tab">
+    <% if (!products || products.length === 0) { %>
+    <!-- no products found  -->
+    <div class="d-flex alaign-items-center justify-content-center mt-5">
+      <p
+        class="text-secondary p-2 border border-secondary rounded-3 text-center"
+        style="max-width: 500px"
+      >
+        No products found for "<%= searchQuery || '' %>".
+      </p>
+    </div>
+    <% } else { %>
+    <!-- if products found -->
+    <div class="d-flex gap-3 mt-3 flex-wrap justify-content-start">
+      <% (products || []).forEach((product) => { %>
+      <a
+        href="/product/<%= product._id %>?list=search&query=<%= encodeURIComponent(searchQuery || '') %>"
+        class="text-decoration-none text-black"
+      >
+        <div style="width: 150px">
+          <div class="text-center" style="width: 150px">
+            <% const mediaObj = product.image ? product.image : null; %> <%
+            const mediaUrl = mediaObj ? mediaObj.url : null; %> <% const
+            mediaSrc = mediaUrl ? mediaUrl.indexOf('http') === 0 ? mediaUrl :
+            '/' + mediaUrl : '/assets/userProfilePic.png'; %>
+            <img
+              src="<%= mediaSrc %>"
+              class="rounded-2"
+              style="width: 100%; height: 205px; object-fit: cover"
+              alt="uploaded_product"
+            />
+          </div>
+          <p class="p-0 m-0 mt-1" style="line-height: 1.2; font-size: 14px">
+            <%= product.name %>
+          </p>
+          <p class="p-0 m-0 text-secondary" style="font-size: 13px">
+            Rs.<%= product.price - (product.discount || 0) %>
+          </p>
+        </div>
+      </a>
+      <% })%>
+    </div>
+    <% } %>
+  </div>
+
+  <!-- results for users -->
+  <div id="liked" class="tab">
+    <% if (!users || users.length === 0) { %>
+    <!-- no users found  -->
+    <div class="d-flex alaign-items-center justify-content-center mt-5">
+      <p
+        class="text-secondary p-2 border border-secondary rounded-3 text-center"
+        style="max-width: 500px"
+      >
+        No users found for "<%= searchQuery || '' %>".
+      </p>
+    </div>
+    <% } else { %>
+    <!-- users found -->
+    <div class="d-flex gap-3 mt-3 flex-column">
+      <% (users || []).forEach((u) => { %>
+      <a
+        href="/user/<%= u._id %>/profile"
+        class="text-decoration-none text-black"
+      >
+        <div class="d-flex gap-3 align-items-center p-2 border rounded">
+          <div>
+            <img
+              src="<%= (u.profilePic && (typeof u.profilePic === 'string' ? u.profilePic : u.profilePic.url)) || '/assets/userProfilePicture.jpg' %>"
+              alt="profilePic"
+              style="
+                width: 65px;
+                height: 65px;
+                object-fit: cover;
+                border-radius: 50%;
+              "
+            />
+          </div>
+          <div class="d-flex flex-column">
+            <div class="fw-semibold"><%= u.name %></div>
+            <div class="small ps-1">
+              <span class="text-secondary">@<%= u.username %></span>
+            </div>
+            <div class="text-secondary small ps-1">
+              <span
+                ><i class="fas fa-map-marker-alt"></i>
+                <%= u.country || 'Unknown' %>
+              </span>
+            </div>
+          </div>
+        </div>
+      </a>
+      <% })%>
+    </div>
+    <% } %>
+  </div>
+</div>
+<script src="/js/searchTabs.js"></script>

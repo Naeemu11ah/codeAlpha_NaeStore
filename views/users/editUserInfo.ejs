@@ -1,0 +1,114 @@
+<%- layout("/layout/boilerplate") %>
+
+<body>
+  <div id="signupPageBody" style="margin-top: 30px">
+    <div>
+      <h2 class="text-center mb-3">Edit Profile</h2>
+      <form
+        method="post"
+        action="/user/<%= user._id %>/profile/edit?__method=PATCH"
+        class="needs-validation"
+        novalidate
+      >
+        <!-- name and email -->
+        <div class="d-flex flex-wrap gap-1">
+          <input
+            type="text"
+            class="form-control"
+            placeholder="Enter Name"
+            name="name"
+            value="<%= user.name %>"
+            required
+          />
+          <input
+            type="email"
+            class="form-control"
+            placeholder="Enter Email"
+            name="email"
+            value="<%= user.email %>"
+            required
+          />
+        </div>
+        <!-- bio -->
+        <textarea
+          class="form-control w-100"
+          placeholder="Tell us about yourself (optional)"
+          name="bio"
+          maxlength="200"
+          style="height: 50px"
+        >
+<%= user.bio %></textarea
+        >
+        <!-- phone number and country -->
+        <div class="d-flex flex-wrap gap-1">
+          <input
+            type="text"
+            class="form-control"
+            placeholder="Phone number"
+            name="phoneNumber"
+            value="<%= user.phoneNumber%>"
+            required
+          />
+          <input
+            type="text"
+            class="form-control"
+            placeholder="Country name"
+            name="country"
+            value="<%= user.country %>"
+            required
+          />
+        </div>
+        <!-- city and address -->
+        <div class="d-flex flex-wrap gap-1">
+          <input
+            type="text"
+            class="form-control"
+            placeholder="City name"
+            name="city"
+            value="<%= user.city %>"
+            required
+          />
+          <input
+            type="text"
+            class="form-control"
+            placeholder="Complete address"
+            name="address"
+            value="<%= user.address %>"
+            required
+          />
+        </div>
+        <!-- username and password -->
+        <div class="d-flex flex-wrap gap-1">
+          <div>
+            <input
+              type="password"
+              class="form-control"
+              placeholder="Change password?"
+              name="password"
+              minlength="8"
+            />
+            <div class="invalid-feedback">
+              Password should be at least 8 characters!
+            </div>
+            <input type="checkbox" id="showPassword" />
+            <label for="showPassword" id="showPasswordLabel"
+              >Show password</label
+            >
+          </div>
+          <input
+            type="text"
+            class="form-control"
+            placeholder="Change Username?"
+            name="username"
+            minlength="4"
+            style="height: 38px"
+            value="<%= user.username %>"
+          />
+        </div>
+        <!--  -->
+        <button class="signupPageButton bg-secondary">Update</button>
+      </form>
+    </div>
+  </div>
+  <script src="/js/showPassswordCheckbox.js"></script>
+</body>

@@ -1,0 +1,106 @@
+<%- layout("/layout/boilerplate") %>
+
+<body>
+  <div id="signupPageBody">
+    <div>
+      <h2 class="text-center mb-3">Sign up</h2>
+      <form method="post" action="/signup" class="needs-validation" novalidate>
+        <!-- name and email -->
+        <div class="d-flex flex-wrap gap-1">
+          <input
+            type="text"
+            class="form-control"
+            placeholder="Enter Name"
+            name="name"
+            required
+          />
+          <input
+            type="email"
+            class="form-control"
+            placeholder="Enter Email"
+            name="email"
+            required
+          />
+        </div>
+        <!-- bio -->
+        <textarea
+          class="form-control w-100"
+          placeholder="Tell us about yourself (optional)"
+          name="bio"
+          maxlength="200"
+          style="height: 50px"
+        ></textarea>
+        <!-- phone number and country -->
+        <div class="d-flex flex-wrap gap-1">
+          <input
+            type="text"
+            class="form-control"
+            placeholder="Phone number"
+            name="phoneNumber"
+            required
+          />
+          <input
+            type="text"
+            class="form-control"
+            placeholder="Country name"
+            name="country"
+            required
+          />
+        </div>
+        <!-- city and address -->
+        <div class="d-flex flex-wrap gap-1">
+          <input
+            type="text"
+            class="form-control"
+            placeholder="City name"
+            name="city"
+            required
+          />
+          <input
+            type="text"
+            class="form-control"
+            placeholder="Complete address"
+            name="address"
+            required
+          />
+        </div>
+        <!-- username and password -->
+        <div class="d-flex flex-wrap gap-1">
+          <div>
+            <input
+              type="password"
+              class="form-control"
+              placeholder="Create a password"
+              name="password"
+              minlength="8"
+              required
+            />
+            <div class="invalid-feedback">
+              Password should be at least 8 characters!
+            </div>
+            <input type="checkbox" id="showPassword" />
+            <label for="showPassword" id="showPasswordLabel"
+              >Show password</label
+            >
+          </div>
+          <input
+            type="text"
+            class="form-control"
+            placeholder="Create a username"
+            name="username"
+            minlength="4"
+            style="height: 38px"
+            required
+          />
+        </div>
+        <!--  -->
+        <button class="signupPageButton bg-secondary">Sign up</button>
+      </form>
+      <p>
+        Already have an account?
+        <a style="text-decoration: none" href="./login">Log in</a>
+      </p>
+    </div>
+  </div>
+  <script src="/js/showPassswordCheckbox.js"></script>
+</body>

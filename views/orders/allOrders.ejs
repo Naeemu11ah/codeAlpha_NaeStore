@@ -1,0 +1,322 @@
+<% layout("/layout/boilerplate") %>
+<div class="py-4 px-1">
+  <div
+    class="d-flex flex-wrap justify-content-start align-items-center gap-2 mt-2"
+  >
+    <button
+      class="btn btn-outline-secondary tab-button active"
+      data-tab="placed"
+      onclick="showTab('placed', this)"
+    >
+      <span
+        class="fw-semibold"
+        style="font-size: 18px"
+        title="These orders are placed by you"
+        >Placed orders</span
+      >
+    </button>
+    <button
+      class="btn btn-outline-secondary tab-button"
+      data-tab="received"
+      onclick="showTab('received', this)"
+    >
+      <span
+        class="fw-semibold"
+        style="font-size: 18px"
+        title="These orders contain products you are selling"
+      >
+        Received orders
+      </span>
+      <% if (typeof receivedInProgressCount !== 'undefined' &&
+      receivedInProgressCount > 0) { %>
+      <span class="badge bg-danger ms-2"><%= receivedInProgressCount %></span>
+      <% } %>
+    </button>
+  </div>
+
+  <div id="placed" class="tab" style="display: block">
+    <% if (!placedOrders || placedOrders.length === 0) { %>
+    <div class="d-flex align-items-center justify-content-center mt-2">
+      <p
+        class="text-secondary p-2 border border-secondary rounded-3 text-center"
+        style="max-width: 500px"
+      >
+        You have not placed any orders yet! <br />
+        Explore our
+        <a href="/product" class="text-decoration-none">Products</a> and start
+        shopping now.
+      </p>
+    </div>
+    <% } else { %>
+    <div class="d-flex flex-column gap-3 mt-3">
+      <% placedOrders.forEach((order) => { %>
+      <div class="card border p-3 border-secondary">
+        <div
+          class="d-flex flex-column flex-md-row justify-content-between gap-2 align-items-start"
+        >
+          <div>
+            <h5 class="mb-1">Order ID: <%= order._id.toString() %></h5>
+            <div class="small text-secondary">
+              Placed on <%= order.createdAt.toLocaleString() %>
+            </div>
+            <% const seller = order.items && order.items.length ? order.items[0].seller : null; %>
+            <p class="m-0 text-secondary small">
+              Ordered from: <% if (seller) { %>
+              <a
+                href="/user/<%= seller._id %>/profile"
+                class="text-decoration-none"
+                ><%= seller.name %></a
+              >
+              <% } else { %>
+              <span>Seller unavailable</span>
+              <% } %>
+            </p>
+          </div>
+          <div class="text-end">
+            <div>
+              Products ordered:
+              <strong
+                ><%= order.items.reduce((sum, item) => sum + item.quantity, 0)
+                %></strong
+              >
+            </div>
+            <div>
+              Total Price:
+              <strong
+                >Rs.<%= order.totalPrice.toLocaleString('en-IN') %></strong
+              >
+            </div>
+            <div>
+              Status:
+              <span
+                class="badge bg-<%= order.status === 'completed' ? 'success' : order.status === 'cancelled' ? 'danger' : 'warning' %>"
+                ><%= order.status %></span
+              >
+            </div>
+          </div>
+        </div>
+
+        <div class="row row-cols-1 row-cols-md-2 g-3 mt-3">
+          <% order.items.forEach((item) => { %>
+          <div class="col">
+            <div class="border rounded p-3 h-100">
+              <div class="d-flex gap-3 align-items-center">
+                <a
+                  href="/product/<%= item.product ? item.product._id : '#' %>"
+                  class="text-decoration-none text-dark"
+                >
+                  <img
+                    src="<%= item.product && item.product.image ? item.product.image.url : '/assets/userProfilePic.png' %>"
+                    alt="product_image"
+                    style="
+                      width: 100px;
+                      height: 100px;
+                      object-fit: cover;
+                      border-radius: 8px;
+                    "
+                  />
+                </a>
+                <div>
+                  <h6 class="mb-1">
+                    <a
+                      href="/product/<%= item.product ? item.product._id : '#' %>"
+                      class="text-decoration-none text-dark"
+                    >
+                      <%= item.product ? item.product.name : 'Product unavailable' %>
+                    </a>
+                  </h6>
+                  <p class="mb-1 text-secondary text-capitalize">
+                    <%= item.product ? item.product.category : '' %>
+                  </p>
+                  <p class="mb-1">
+                    Price: Rs.<%= item.price.toLocaleString('en-IN') %>
+                  </p>
+                  <p class="mb-0">
+                    Quantity: <strong><%= item.quantity %></strong>
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <% }) %>
+        </div>
+
+        <% if (order.status === 'in-progress') { %>
+        <div class="mt-3 d-flex gap-2 flex-wrap">
+          <button
+            class="btn btn-danger btn-sm order-action-btn"
+            data-order-id="<%= order._id %>"
+            data-action="cancel"
+          >
+            Cancel Order
+          </button>
+        </div>
+        <% } %>
+      </div>
+      <% }) %>
+    </div>
+    <% } %>
+  </div>
+
+  <div id="received" class="tab" style="display: none">
+    <% if (!receivedOrders || receivedOrders.length === 0) { %>
+    <div class="d-flex align-items-center justify-content-center mt-2">
+      <p
+        class="text-secondary p-2 border border-secondary rounded-3 text-center"
+        style="max-width: 500px"
+      >
+        You have not received any orders yet! <br />
+        Once you start selling your products, you'll see customer orders here.
+      </p>
+    </div>
+    <% } else { %>
+    <div class="d-flex flex-column gap-3 mt-3">
+      <% receivedOrders.forEach((order) => { %> <% const sellerItems =
+      order.items.filter((item) => item.seller && item.seller._id.toString() ===
+      currentUser._id.toString()); %> <% const sellerQty =
+      sellerItems.reduce((sum, item) => sum + item.quantity, 0); %> <% const
+      sellerTotal = sellerItems.reduce((sum, item) => sum + item.price *
+      item.quantity, 0); %>
+      <div class="card border p-3 border-secondary">
+        <div
+          class="d-flex flex-column flex-md-row justify-content-between gap-2 align-items-start"
+        >
+          <div>
+            <h5 class="mb-1">Order ID: <%= order._id.toString() %></h5>
+            <div class="small text-secondary">
+              Placed by
+              <a
+                href="/user/<%= order.buyer._id %>/profile"
+                class="text-decoration-none"
+                ><%= order.buyer ? order.buyer.name || order.buyer.username :
+                'Buyer' %></a
+              >
+              on
+              <%=
+              order.createdAt.toLocaleString() %>
+            </div>
+            <p class="m-0">
+              <i class="fas fa-map-marker-alt"></i
+              ><%= order.buyer ? capitalize(order.buyer.address) : 'Address not available' %>
+            </p>
+            <p class="m-0">
+              <i class="fas fa-phone"></i>
+              <%= order.buyer ? order.buyer.phoneNumber : 'Phone not available' %>
+            </p>
+          </div>
+          <div class="text-end">
+            <div>
+              Product ordered: <strong><%= sellerQty %></strong>
+            </div>
+            <div>
+              Total price:
+              <strong>Rs.<%= sellerTotal.toLocaleString('en-IN') %></strong>
+            </div>
+            <div>
+              Status:
+              <span
+                class="badge bg-<%= order.status === 'completed' ? 'success' : order.status === 'cancelled' ? 'danger' : 'warning' %>"
+                ><%= order.status %></span
+              >
+            </div>
+          </div>
+        </div>
+
+        <div class="row row-cols-1 row-cols-md-2 g-3 mt-3">
+          <% sellerItems.forEach((item) => { %>
+          <div class="col">
+            <div class="border rounded p-3 h-100">
+              <div class="d-flex gap-3 align-items-center">
+                <a
+                  href="/product/<%= item.product ? item.product._id : '#' %>"
+                  class="text-decoration-none"
+                >
+                  <img
+                    src="<%= item.product && item.product.image ? item.product.image.url : '/assets/userProfilePic.png' %>"
+                    alt="product_image"
+                    style="
+                      width: 100px;
+                      height: 100px;
+                      object-fit: cover;
+                      border-radius: 8px;
+                    "
+                  />
+                </a>
+                <div>
+                  <h6 class="mb-1">
+                    <a
+                      href="/product/<%= item.product ? item.product._id : '#' %>"
+                      class="text-decoration-none text-dark"
+                    >
+                      <%= item.product ? item.product.name : 'Product unavailable'%>
+                    </a>
+                  </h6>
+                  <p class="mb-1 text-secondary text-capitalize">
+                    <%= item.product ? item.product.category : '' %>
+                  </p>
+                  <p class="mb-1">
+                    Price: Rs.<%= item.price.toLocaleString('en-IN') %>
+                  </p>
+                  <p class="mb-0">
+                    Quantity: <strong><%= item.quantity %></strong>
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <% }) %>
+        </div>
+
+        <% if (order.status === 'in-progress') { %>
+        <div class="mt-3 d-flex gap-2 flex-wrap">
+          <button
+            class="btn btn-success btn-sm order-action-btn"
+            data-order-id="<%= order._id %>"
+            data-action="complete"
+          >
+            Mark Completed
+          </button>
+          <button
+            class="btn btn-danger btn-sm order-action-btn"
+            data-order-id="<%= order._id %>"
+            data-action="cancel"
+          >
+            Cancel Order
+          </button>
+        </div>
+        <% } %>
+      </div>
+      <% }) %>
+    </div>
+    <% } %>
+  </div>
+</div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    document.querySelectorAll(".order-action-btn").forEach((button) => {
+      button.addEventListener("click", async () => {
+        const orderId = button.dataset.orderId;
+        const action = button.dataset.action;
+        if (!orderId || !action) return;
+
+        const response = await fetch(`/order/${orderId}/status`, {
+          method: "PATCH",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ action }),
+        });
+
+        const result = await response.json();
+        if (!response.ok) {
+          alert(result.error || "Unable to update order status.");
+          return;
+        }
+
+        window.location.reload();
+      });
+    });
+  });
+</script>
+<script src="/js/searchTabs.js"></script>

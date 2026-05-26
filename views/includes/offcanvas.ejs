@@ -1,0 +1,130 @@
+<div
+  class="offcanvas offcanvas-end"
+  tabindex="-1"
+  id="mobileMenu"
+  aria-labelledby="mobileMenuLabel"
+>
+  <!-- navbar -->
+  <div class="offcanvas-header">
+    <h4 class="offcanvas-title" id="mobileMenuLabel">
+      <a class="navbar-brand" href="/">NaeStore</a>
+    </h4>
+    <button
+      type="button"
+      class="btn-close text-reset"
+      data-bs-dismiss="offcanvas"
+      aria-label="Close"
+    ></button>
+  </div>
+
+  <!-- offcanvas body -->
+  <div class="offcanvas-body">
+    <div class="list-group">
+      <!-- search  -->
+      <div>
+        <form role="search" method="post" action="/product/search">
+          <input
+            style="width: 220px !important"
+            class="form-control me-2"
+            type="search"
+            placeholder="Search"
+            aria-label="Search"
+            name="search"
+            required
+          />
+        </form>
+      </div>
+
+      <!-- navigation links -->
+      <div>
+        <!-- home -->
+        <a
+          href="/product"
+          class="list-group-item list-group-item-action offcanvas_anchorTags"
+          ><i class="fa-solid fa-house offcanvasIcon"></i> Home</a
+        >
+        <!-- add product -->
+        <a
+          href="/product/new"
+          title="Add a new Product to your inventory"
+          class="list-group-item list-group-item-action offcanvas_anchorTags"
+          ><i class="fa-solid fa-plus offcanvasIcon"></i> Add Product</a
+        >
+        <!-- orders -->
+        <a
+          href="/order"
+          class="list-group-item list-group-item-action offcanvas_anchorTags"
+          ><i class="fa-solid fa-list-check offcanvasIcon"></i> Orders<% if
+          (pendingOrdersCount > 0) { %>
+          <span
+            class="badge rounded-pill bg-danger ms-1"
+            style="font-size: 12px; position: relative; top: -10px; left: -8px"
+            ><%= pendingOrdersCount %></span
+          >
+          <% } %></a
+        >
+        <!-- cart link with badge -->
+        <a
+          href="/cart"
+          class="list-group-item list-group-item-action offcanvas_anchorTags"
+          ><i class="fa-solid fa-cart-arrow-down offcanvasIcon"></i>
+          Cart
+          <span
+            class="badge rounded-pill bg-secondary ms-1 cart-count-badge"
+            style="font-size: 12px; position: relative; top: -12px; left: -8px"
+            >0</span
+          >
+        </a>
+        <!-- profile -->
+        <div>
+          <% if(currentUser) { %>
+          <a
+            href="/user/<%= currentUser._id %>/profile"
+            class="list-group-item list-group-item-action offcanvas_anchorTags"
+            ><i class="fa-regular fa-user offcanvasIcon"></i> Profile</a
+          >
+          <% } else { %>
+          <a
+            href="#"
+            class="list-group-item list-group-item-action offcanvas_anchorTags"
+            onclick="
+              alert('Please log in to continue.');
+              return false;
+            "
+            style="cursor: pointer"
+            ><i class="fa-regular fa-user offcanvasIcon"></i> Profile</a
+          >
+          <% } %>
+        </div>
+      </div>
+
+      <!-- signup, login, logout -->
+      <hr class="my-3" />
+      <div>
+        <% if(currentUser){%>
+        <a
+          class="list-group-item list-group-item-action offcanvas_anchorTags"
+          href="/logout"
+          ><i
+            class="fa-solid fa-right-to-bracket offcanvasIcon"
+            style="color: red"
+          ></i>
+          Log out</a
+        >
+        <%}%>
+        <% if(!currentUser){%>
+        <a
+          class="list-group-item list-group-item-action offcanvas_anchorTags"
+          href="/signup"
+          ><i class="fa-solid fa-user-plus offcanvasIcon"></i> sign up</a
+        >
+        <a
+          class="list-group-item list-group-item-action offcanvas_anchorTags"
+          href="/login"
+          ><i class="fa-solid fa-right-to-bracket offcanvasIcon"></i> Log in</a
+        >
+        <%}%>
+      </div>
+    </div>
+  </div>
+</div>

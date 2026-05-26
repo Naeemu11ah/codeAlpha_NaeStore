@@ -1,0 +1,49 @@
+<% layout("/layout/boilerplate") %>
+<body>
+  <div class="d-flex flex-wrap justify-content-center gap-3 mt-4">
+    <% if(allProducts.length !== 0 ) {%> <% for (let product of allProducts) {
+    %>
+    <a href="/product/<%= product._id %>" class="text-decoration-none">
+      <div
+        class="border border-secondary rounded-1"
+        style="width: 300px; min-height: 392px"
+      >
+        <img
+          src="<%= product.image.url %>"
+          class="card-img-top card-img"
+          style="height: 315px; object-fit: cover"
+          alt="product_image"
+        />
+        <div class="py-1 px-2">
+          <p class="m-0 text-black fw-bold"><%= capitalize(product.name) %></p>
+          <div>
+            <% if (!product.discount || product.discount === 0) { %>
+            <p class="m-0 text-black fw-semibold" style="font-size: medium">
+              Rs.<%= product.price.toLocaleString("en-IN") %>
+            </p>
+            <%}else{ %>
+            <p class="m-0 text-black fw-semibold" style="font-size: medium">
+              Rs.<%= (product.price - product.discount).toLocaleString("en-IN")
+              %>
+            </p>
+            <p
+              class="m-0 text-secondary text-decoration-line-through"
+              style="font-size: small"
+            >
+              Rs.<%= product.price.toLocaleString("en-IN") %>
+            </p>
+            <% } %>
+          </div>
+        </div>
+      </div>
+    </a>
+    <% } %>
+    <% }else{%>
+    <div class="outermostDiv">
+      <span class="border border-secondary rounded-2 px-3 py-1"
+        >No product is listed yet!</span
+      >
+    </div>
+    <% } %>
+  </div>
+</body>

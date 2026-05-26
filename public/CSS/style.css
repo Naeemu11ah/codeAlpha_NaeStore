@@ -1,0 +1,322 @@
+/* -------------------------------------------------------------- */
+/* most of the CSS in this file is useless bcz i've used bootstrap,
+and i don't know which CSS has to be removed, so i skipped removing it and
+the reason is, it is time consuming and i am too lazy for it test the app's CSS
+again (Haha) */
+/* -------------------------------------------------------------- */
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin: 0;
+}
+
+.page-wrapper,
+.container {
+  flex: 1;
+}
+
+nav {
+  margin-bottom: 10px;
+}
+
+.navbar-toggler {
+  border-color: rgba(255, 255, 255, 0.6) !important;
+}
+
+.navbar-toggler-icon,
+.navbar-dark .navbar-toggler-icon {
+  background-image: url("data:image/svg+xml;charset=utf8,%3Csvg viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath stroke='rgba%28255,255,255,1%29' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E");
+}
+
+.nav-link {
+  font-size: 18px !important;
+  font-weight: 500 !important;
+}
+
+/* footer */
+.fa-house {
+  color: #fe424d;
+  font-size: larger;
+}
+
+.social li a {
+  color: black !important;
+}
+
+@media (min-width: 780px) {
+  footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 100px;
+    font-weight: 600;
+    font-size: 17px;
+    background-color: silver;
+    margin-top: 10px;
+  }
+
+  .footer-ul {
+    list-style-type: none;
+    display: flex;
+    gap: 30px;
+    margin: 0;
+  }
+
+  .links a {
+    text-decoration: none;
+  }
+
+  .social li {
+    font-size: 20px;
+  }
+
+  .links a:hover {
+    text-decoration: underline;
+  }
+}
+
+@media (max-width: 780px) {
+  footer {
+    display: flex;
+    align-items: center;
+    flex-direction: column-reverse;
+    background-color: silver;
+    padding: 10px 0;
+    margin-top: 10px;
+    gap: 5px;
+  }
+  .footer-ul {
+    list-style-type: none;
+    font-weight: bold;
+    padding: 0;
+    display: flex;
+    gap: 15px;
+    margin: 0;
+  }
+  .links a {
+    text-decoration: none;
+  }
+  .links a:hover {
+    text-decoration: underline;
+  }
+}
+
+/* new and edit pages */
+
+input,
+textarea {
+  width: 300px !important;
+  border-radius: 5px;
+  padding: 5px 10px;
+  outline: none;
+  border: 1px solid black;
+  margin-bottom: 10px !important;
+  box-shadow: none !important;
+}
+
+textarea {
+  height: 120px;
+}
+
+.page-button {
+  padding: 5px 25px;
+  border-radius: 5px;
+  background-color: rgb(48, 171, 48);
+  border: none;
+  color: white;
+  cursor: pointer;
+}
+
+/* detail page */
+
+.detail-page-form-btns button {
+  margin: 0;
+}
+
+.description-p {
+  background-color: gray;
+  color: white;
+  padding: 5px 10px;
+  border-radius: 10px;
+}
+
+.detail-page-form-btns {
+  display: flex;
+  gap: 20px;
+}
+
+/* reviews and ratings */
+#addingReview textarea {
+  height: auto !important;
+  width: 300px !important;
+}
+
+#addingReview button {
+  width: 300px !important;
+  padding: 5px 0 !important ;
+  margin-bottom: 10px;
+  border-radius: 20px !important;
+}
+
+#sliderDiv {
+  margin: 10px 0 5px 0;
+}
+
+/* laptop screens */
+@media (min-width: 780px) {
+  .detail-page-img {
+    width: 100%;
+    aspect-ratio: 4/3;
+    object-fit: cover;
+    border-radius: 20px !important;
+    max-height: 320px;
+  }
+}
+
+/* for mobile screens */
+@media (max-width: 780px) {
+  .detail-page-img {
+    width: 100%;
+    aspect-ratio: 4/3;
+    object-fit: cover;
+    height: 180px;
+    border-radius: 15px !important;
+  }
+  .detail-card-width {
+    width: 300px !important;
+  }
+}
+
+@media (max-width: 400px) {
+  .reviewUpdateMainDiv {
+    border: none !important;
+  }
+}
+
+/* offcanvas width customization for mobile-like panel */
+@media (max-width: 900px) {
+  .offcanvas.offcanvas-end {
+    width: 75vw;
+    max-width: 75vw;
+  }
+}
+
+/* ensure offcanvas body scrolls if content is long */
+.offcanvas-body {
+  overflow-y: auto;
+}
+
+/* offcanvas css */
+.offcanvas_anchorTags {
+  border: none !important;
+  color: black !important;
+}
+
+/* cart page mobile responsiveness */
+.cart-item-card img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+@media (max-width: 760px) {
+  .cart-item-card {
+    padding: 1rem !important;
+  }
+  .cart-item-card .btn-group {
+    width: 100%;
+  }
+  .cart-item-card .btn-group .disabled {
+    min-width: 3rem;
+  }
+}
+
+/* offcanvas icon css */
+.offcanvasIcon {
+  color: #404040;
+  font-size: 18px;
+  margin-right: 5px;
+}
+
+/* signup page */
+#signupPageBody {
+  margin-top: 50px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#signupPageH1 {
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.signupPageButton {
+  color: white;
+  width: 100% !important;
+  border-radius: 5px;
+  margin: 10px 0 15px 0;
+  padding: 7px 0;
+  border: none;
+}
+
+#showPassword {
+  width: auto !important;
+  cursor: pointer;
+}
+#showPasswordLabel {
+  cursor: pointer;
+  font-weight: 500;
+  opacity: 0.9;
+}
+
+/* flash alerts: limit width and allow wrapping on small screens */
+.flash-alert {
+  width: 90%;
+  max-width: 300px;
+  margin: 10px auto;
+  white-space: normal;
+  word-break: break-word;
+}
+.flash-alert p {
+  margin: 0;
+}
+
+/* map */
+#map {
+  height: 200px;
+  width: 100%;
+}
+
+/* searching */
+.search-input {
+  margin: 0 !important;
+  border: none !important;
+  width: 150px !important;
+  padding: 0 0 0 6px !important;
+  font-size: 14px !important;
+}
+.search-icon-mainDiv {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: white;
+  height: 30px;
+  /* border: 1px solid rgb(0, 0, 0, 0.5); */
+  border-radius: 20px;
+  padding: 0 0 0 10px;
+  margin: 0 3px 0 4px !important;
+}
+
+.outermostDiv {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+  justify-content: center;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
