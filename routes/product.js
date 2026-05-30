@@ -13,7 +13,7 @@ const upload = multer({ storage });
 router.get("/", asyncWrap(controllersProduct.allProducts));
 
 // searched Products
-router.post("/search", asyncWrap(controllersProduct.searchedProducts));
+router.get("/search", asyncWrap(controllersProduct.searchedProducts));
 
 // adding new product
 router.get("/new", isUserLoggedIn, controllersProduct.getNewProductForm);
@@ -52,4 +52,3 @@ router.delete(
 );
 
 module.exports = router;
-

@@ -89,7 +89,7 @@ Fully responsive for:
 - Clone the repository
 - Navigate to project folder
 - Install dependencies (npm install)
-````
+```
 
 Create `.env` and and replace your environmental variables
 
@@ -101,6 +101,7 @@ CLOUDINARY_CLOUD_NAME=YOUR_CLOUDINARY_NAME
 CLOUDINARY_API_KEY=YOUR_CLOUDINARY_API_KEY
 CLOUDINARY_API_SECRET=YOUR_CLOUDINARY_API_SECRET
 ```
+
 Start server and open the project in browser
 
 ```startServer
@@ -124,5 +125,5 @@ You can follow us on social media and reach out to us!
 ## Links
 
 - <a>Live Demo</a> (Not live yet)
-- [GitHub repository](YOUR_GITHUB_REPOSITORY_LINK)
-- [Watch Video](YOUR_PROJECT_VIDEO_LINK)
+- [GitHub repository](https://github.com/Naeemu11ah/codeAlpha_NaeStore.git)
+- [Watch Video](https://www.linkedin.com/posts/naeemullah-%7E-081059352_expressjs-mongodb-bootstrap-ugcPost-7466108263995129856-rSQI/?utm_source=share&utm_medium=member_desktop&rcm=ACoAAFftsiEB4tZusIFGExXzwDNsmOyFmnG3S1s)

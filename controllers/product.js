@@ -54,7 +54,7 @@ module.exports.allProducts = async (req, res) => {
 };
 
 module.exports.searchedProducts = async (req, res) => {
-  const searchQuery = (req.body.search || "").trim();
+  const searchQuery = (req.query.search || req.body.search || "").trim();
   if (!searchQuery) {
     return res.render("products/searchedProducts", {
       products: [],
